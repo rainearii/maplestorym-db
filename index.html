@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>MapleStory M</title>
+<script>try{if(localStorage.getItem('maplem-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<meta name="claude:search" content="MapleStory M gear guide for every class. Pick a class from a dropdown, then switch between tabs: the Potential lines and stars top Korean players use most, each anonymous player's gear piece by piece, the stats, set effects and jewels top players run for bossing and for farming with a box to check your own numbers, a check of your own gear, jewels, set effects, stats and HEXA levels with a ranked upgrade list, named saves and a file you can export and import, HEXA nodes, one piece across all classes, and release dates: what Korea has that Global does not, with an estimated Global date.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c222c);--ink:light-dark(#333a45,#eceff4);--dim:light-dark(#5f6875,#abb4c2);--line:light-dark(#dcdee2,#38414f);--soft:light-dark(#f0f0f1,#272f3b);--bar:light-dark(#43526b,#2d3a50);--red:light-dark(#c4500f,#ff9a5c);--cell:light-dark(#dcdde1,#3a4352);--R:#1f78c8;--E:#8a4bd0;--U:#cf5710;--L:#0a8754;--N:#737b87}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(22px,3.4vw,30px)}h2{font-size:clamp(25px,4vw,32px)}h3{font-size:19px}p{margin:.5em 0;max-width:68ch}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--bar);color:#fff;padding:14px 0}
+header .w{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}header h1{margin-inline-end:auto}
+#mode{order:1;display:grid;place-items:center;width:48px;min-height:48px;padding:0;background:none;color:#fff;border-color:#fff9}#mode svg{width:22px;height:22px}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;min-height:44px;padding:6px 14px;max-width:100%}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#sel{font:600 21px/1.2 Fredoka,sans-serif;min-height:48px;width:280px;border-color:transparent}#lv{font:600 18px/1.2 Fredoka,sans-serif;min-height:48px;width:190px;border-color:transparent}
+input:not([type=file]),textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;min-height:44px;width:100%;padding:6px 10px}
+nav{border-bottom:2px solid var(--line)}nav .w{display:flex;flex-wrap:wrap;gap:0 26px}
+nav button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:12px 0 9px;font-weight:700;color:var(--dim);background:none}nav button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+main{min-height:60vh;padding-block:28px 56px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}.top p{margin:4px 0 0;color:var(--dim)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}.seg{display:flex}.seg button{font-weight:700}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;margin-inline-start:-2px}.pick{display:flex;flex-wrap:wrap;gap:10px}.seg button{background:none;color:#fff;border-color:#fff9}.seg button[aria-pressed=true]{background:#fff;color:#1b2333;border-color:#fff}.seg button:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse}th{text-align:start;font-weight:400;font-size:14px;color:var(--dim);padding:0 12px 8px 0}td{padding:13px 12px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}td b{display:block}
+small{font-size:14px;color:var(--dim)}
+.pg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+#tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);background:var(--soft);border-radius:8px;padding:clamp(8px,2vw,20px)}
+#tiles>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,.7vw,8px);align-content:start}
+.tile{position:relative;aspect-ratio:1;min-height:0;padding:0;border:3px solid var(--g,var(--cell));border-radius:5px;background:var(--cell);display:grid;place-items:center;overflow:hidden}
+/* Item backgrounds, drawn here to match the game: a piece with an engraved emblem gets its rank's colours and a gold frame, one without stays plain. */
+.chaos{--edge:linear-gradient(#c428dc,#ff8291)}.chaos.em{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cg stroke-opacity='.28' stroke-width='7'%3E%3Cpath d='M10 60Q22 12 58 20T84 78'/%3E%3Cpath d='M34 92Q38 58 92 44'/%3E%3C/g%3E%3Cg stroke-opacity='.6' stroke-width='1.8'%3E%3Cpath d='M8 66Q20 10 58 18T88 82'/%3E%3Cpath d='M28 94Q36 54 94 42'/%3E%3Cpath d='M16 26Q46 36 50 74'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 28% 28%,#fff9,#fff0 34%),radial-gradient(circle at 78% 78%,#fff9,#fff0 36%),linear-gradient(#7a14c4,#c667dc 38%,#eda3dc 70%,#d9668f)}
+.leg.em{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.6'%3E%3Cpath d='M5 5h90v90H5z'/%3E%3Ccircle cx='50' cy='50' r='42'/%3E%3Ccircle cx='50' cy='50' r='37'/%3E%3Cpath d='M50 13Q66 32 87 50Q66 68 50 87Q34 68 13 50Q34 32 50 13zM24 24l14 5-9 9zM76 24l-14 5 9 9zM24 76l14-5-9-9zM76 76l-14-5 9-9z'/%3E%3C/svg%3E"),radial-gradient(circle at 50% 50%,#b9e01c,#5fab14 50%,#145208)}
+.tile.chaos{border-color:transparent;background:linear-gradient(var(--cell),var(--cell)) padding-box,var(--edge) border-box}
+.tile.em{border-color:transparent;background:var(--art) padding-box,linear-gradient(135deg,#fff3b8,#e9b63a 45%,#fff0a8 60%,#d99a1e) border-box;box-shadow:0 0 0 1px #8a5a10}.tile.em::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #7a4a10}
+.tile img{position:relative;width:72%;height:72%;object-fit:contain;image-rendering:pixelated}
+.tile[aria-expanded=true]{outline:3px solid var(--ink);outline-offset:1px}.tile:disabled{cursor:default;font-size:13px;color:var(--dim);line-height:1.1}
+.r{display:inline-block;background:var(--g);color:#fff;font:700 13px/18px "Nunito Sans",sans-serif;width:18px;text-align:center}
+.tile .rs{position:absolute;inset:0 auto auto 0;display:flex}.tile .st,.tile .lv{position:absolute;font:700 13px/18px "Nunito Sans",sans-serif;padding:0 4px;border-radius:3px}
+.tile .st{inset:-2px -2px auto auto;width:32px;height:31px;padding:0;text-align:center;line-height:34px;letter-spacing:-.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 31'%3E%3Cpath d='M16 1l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L16 24.6l-9.3 4.9 1.8-10.3L1 11.9l10.4-1.5z' fill='%23ffd84a' stroke='%23a87408' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;color:#3b2b00}.tile .eb{position:absolute;top:21px;left:0;width:26px;height:26px;font:700 13px/26px "Nunito Sans",sans-serif;text-align:center;color:#fff}.tile .eb::before{content:"";position:absolute;inset:4px;z-index:-1;background:#2549c4;border:1.5px solid #7fb0ff;transform:rotate(45deg)}.tile .eb{z-index:0}.tile .lv{inset:auto 1px 1px auto;border-radius:8px;background:#333a45;color:#fff}
+#item{position:sticky;top:16px}#item .hd{display:flex;gap:14px;align-items:center;margin-bottom:18px}#item .hd img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:none;background:var(--soft);border-radius:6px;padding:6px}#item .em img{background:var(--art);box-shadow:0 0 0 2px #e9b63a,0 0 0 3px #8a5a10}#item h2{font-size:24px}#item .hd p{margin:3px 0 0;color:var(--dim)}
+.parts{display:grid;gap:20px}.parts h3{font-size:17px;margin-bottom:6px;display:flex;gap:8px;align-items:center}.parts h3 i{font:400 14px "Nunito Sans",sans-serif;color:var(--dim)}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:4px 8px;border-top:1px solid var(--line)}.ln span:last-child{font-weight:700;white-space:nowrap}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}
+#sum{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px 32px;margin-top:36px;padding-top:22px;border-top:2px solid var(--line)}#sum h3{margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:44px;align-items:start}
+.band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}#p-mine section{margin-top:36px}#p-mine h3{font-size:22px;margin-bottom:8px}
+#p-mine select,#p-mine input{padding-inline:8px;width:100%}#p-mine small{display:block;line-height:1.3}
+.gr{display:grid;grid-template-columns:83px 77px minmax(0,1fr) 104px 50px 44px;gap:7px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}.gr>b{white-space:nowrap;line-height:1.15;align-self:center}#p-mine .gr label small{font-size:13px;line-height:1.2}.gr .mo{padding:0;font-size:20px;line-height:1}.gr .mo[aria-expanded=true]{background:var(--bar);color:#fff}.gr.sm{grid-template-columns:minmax(0,1fr) 104px 52px 44px}#p-mine .gr select{padding-inline:4px 0}
+.ex{background:var(--soft);border-radius:8px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.ex>.f3{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}.ex .l{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px;margin-top:6px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.rw.ic{grid-template-columns:34px minmax(0,1fr) 96px}.rw.st{grid-template-columns:minmax(0,1fr) 150px}.rw b{line-height:1.2}.ic img{width:32px;height:32px;display:block;image-rendering:pixelated}.jr{display:grid;grid-template-columns:1fr .8fr 1.3fr .9fr;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.sv{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sv>span{flex:1 1 130px;overflow-wrap:anywhere}.btn{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#svf{display:flex;gap:8px}#io{min-height:20px;margin:8px 0 0}.do{background:var(--soft);border-radius:8px;padding:24px}
+ol{padding-inline-start:24px}ol li{padding:6px 0}ol li::marker{font-weight:700;color:var(--red)}
+#p-stats section>h3{font-size:22px;margin-bottom:10px}#p-stats .two td{padding-block:10px}#p-stats .two td:first-child{white-space:nowrap}#p-stats input{max-width:150px}#stat .pc{display:block;margin-top:2px}#stat td b{font-variant-numeric:tabular-nums}
+#effs{margin-top:40px}#eff{columns:2;column-gap:44px}#eff details{break-inside:avoid}#eff details{border-top:1px solid var(--line);padding-block:4px 12px}#eff summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;list-style:none}#eff summary::-webkit-details-marker{display:none}#eff summary small{font-weight:400}#eff summary small:last-child{grid-column:1/-1}#eff summary u{text-decoration:none;color:var(--red)}
+.jw{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.jw img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated;flex:none}.jw b{display:block}.jw>span:last-child{margin-inline-start:auto;font-weight:700;white-space:nowrap}
+#hexa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;padding:clamp(18px,3vw,34px);border-radius:10px;color:#fff;background:radial-gradient(circle at 50% 50%,#4a35a0,#25235e 45%,#161d38)}#hexa h3{font-size:20px;margin-bottom:10px}#hexa small{color:#c9cdea}
+.nd{display:flex;gap:14px;align-items:center;padding:7px 0}.nd b{display:block;line-height:1.2}.nd small{display:block}.hx{position:relative;flex:none;width:66px;height:76px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--a)}.hx::before{content:"";position:absolute;inset:3px;clip-path:inherit;background:var(--b)}.hx img{position:relative;display:block;width:38px;height:38px;image-rendering:pixelated;margin-top:9px}.hx u{position:absolute;top:8px;z-index:1;background:#14182b;border-radius:8px;padding:0 6px;font:700 13px/16px "Nunito Sans",sans-serif;text-decoration:none}
+.Skill{--a:#b06bff;--b:#5b1fb0}.Mastery{--a:#ff7fc0;--b:#9a2a72}.Boost{--a:#5fd4ff;--b:#1a6f9e}.Common{--a:#93a0c8;--b:#3a4470}
+footer{background:var(--soft);padding-block:14px}footer .w{max-width:1120px}a{color:var(--red);cursor:pointer}
+.help{columns:2;column-gap:56px;margin-top:22px}.help section{break-inside:avoid;padding:0 0 30px}.help h3{margin-bottom:8px}.help dl{margin:0}.help dt{font-weight:700}.help dd{margin:0 0 10px}#p-releases section{margin-top:30px}#p-releases h3{margin-bottom:12px}#p-releases td small{display:block;font-weight:400;color:var(--dim)}#p-releases td:first-child{width:46%}#p-releases td:not(:first-child){font-variant-numeric:tabular-nums}#rlh{max-width:68ch}.ny{color:inherit;font-weight:800;text-decoration:none;padding:4px 7px;margin:-4px -3px}a.ny{text-decoration:underline;text-underline-offset:3px}#p-releases tr.hit{background:var(--soft);outline:3px solid var(--red);outline-offset:4px}.key{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px 14px;align-items:center}.key dd{margin:0}.key .tile{width:36px;height:36px;aspect-ratio:auto}.key .tile:not(.sw){border:0;background:none;overflow:visible}.key .tile .st{inset:0 auto auto 0;width:36px;height:35px;line-height:38px}.key .tile .eb{display:block;inset:5px auto auto 5px}
+@media(max-width:1020px){#gears,#others{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.tile .lv{display:none}}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}#item{position:static}#sum{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.band{grid-template-columns:minmax(0,1fr)}#eff,.help{columns:1}}
+@media(max-width:640px){#p-releases td:first-child{width:auto}.tile{border-width:2px}.tile img{width:84%;height:84%}.tile .st{inset:auto -2px -2px auto;width:25px;height:24px;line-height:26px}.tile .eb{display:none}.tile .r{width:15px;line-height:16px}.tile:disabled{font-size:0}#sum{grid-template-columns:minmax(0,1fr)}
+nav .w{gap:0 20px}.pick,#sel,#lv,.seg{width:100%}#mode{order:0}.seg button{flex:1}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td:first-child{padding-inline-start:0;font-size:18px}.stack td:not(:first-child)::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;color:var(--dim)}#hexa,.cols,.ex{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:repeat(2,minmax(0,1fr)) 78px 58px 44px}.gr>b{grid-column:1/3}.gr .p{grid-row:2;grid-column:1/3}.gr .q{grid-row:2;grid-column:3/6}.gr.sm>b{grid-column:auto}.do{padding:18px}}
+</style></head><body>
+<header><div class="w"><h1>MapleStory M</h1><button id="mode"></button><div class="pick"><select id="sel" aria-label="Class"></select><select id="lv" aria-label="Player level" hidden></select><div class="seg" id="set" role="group" aria-label="Gear set"><button data-s="boss">Boss set</button><button data-s="farm">Farming set</button></div></div></div>
+</header>
+<nav aria-label="View"><div class="w" id="tabs"><button data-t="players">Player gear</button><button data-t="stats">Stats and sets</button><button data-t="hexa">HEXA</button><button data-t="popular">Most used</button><button data-t="mine">Compare mine</button><button data-t="releases">Release dates</button><button data-t="help">Help</button></div></nav>
+<main class="w"><p id="msg" role="status">Loading classes…</p>
+<div class="top" id="top" hidden><div><h2 id="name"></h2><p id="sub"></p></div><div class="ctl"><select id="who" aria-label="Player"></select><select id="slot" aria-label="Piece"></select></div></div>
+<div id="p-popular" hidden><table class="stack"><thead><tr><th>Piece<th>Potential<th>Bonus Potential<th>Stars</tr></thead><tbody id="gear"></tbody></table></div>
+<div id="p-players" hidden><p id="pmsg" role="status"></p><div class="pg" id="pg"><div id="tiles"></div><div id="item"></div></div><div id="sum"></div></div>
+<div id="p-stats" hidden><div class="two"><section><h3 id="sth"></h3><div id="stat"></div></section><section><h3>Jewel page</h3><div id="jew"></div></section></div><section id="effs"><h3>Set effects they had on</h3><p id="effn"></p><div id="eff"></div></section></div>
+<div id="p-mine" hidden><div class="band"><div class="do"><h2>Do these next</h2><ol id="next"></ol><p id="none"></p><p><small>A rule of thumb, not a damage calculation: the biggest missing lines come first, with cheap low ranks ahead.</small></p></div>
+<div class="do"><h2>Your saves</h2><p>Changes are kept as you type. Save a named copy to come back to it later.</p><form id="svf"><input id="svn" maxlength="40" autocomplete="off" aria-label="Name for this save" placeholder="Name, like Before cubing"><button>Save</button></form><div id="svl"></div>
+<div class="btn"><button id="exp">Export file</button><button id="cpy">Copy as text</button><button id="imp">Import file</button><button id="clear">Clear</button></div><input type="file" id="fil" accept=".json,.txt,application/json" hidden aria-label="Gear file">
+<details id="pst"><summary>Paste text instead</summary><textarea id="txt" rows="4" aria-label="Exported text" spellcheck="false"></textarea><div class="btn"><button id="ptx">Import this text</button></div></details><p id="io" role="status"></p></div></div>
+<section><h3>Gear</h3><p><small>Pick how many of the three lines match the stat shown. Use + to enter exact lines, emblem and soul. The number by ★ is what these players usually have, not the limit.</small></p><div class="cols" id="gears"></div><details id="oth"><summary>Other pieces</summary><p><small>There is no comparison for these. They are here so your export is complete.</small></p><div class="cols" id="others"></div></details></section>
+<div class="cols"><div><section><h3>Jewels</h3><div id="mj"></div></section><section><h3>Set effects</h3><div id="ms"></div></section></div><div><section><h3>HEXA levels</h3><div id="mh"></div></section><section><h3>Stats</h3><div id="mt"></div></section></div></div></div>
+<div id="p-hexa" hidden></div>
+<div id="p-all" hidden><table class="stack"><thead><tr><th>Class<th>Potential<th>Bonus Potential<th>Stars</tr></thead><tbody id="cross"></tbody></table></div>
+<div id="p-releases" hidden><h2>Release dates</h2><div id="rlh"></div><select id="rlt" aria-label="Type of update"></select>
+<section><h3>In Korea, not in Global yet</h3><p><small>These names are our own translation. Global may use others.</small></p><table class="stack"><thead><tr><th>Update<th>Korea<th>Global estimate</tr></thead><tbody id="rl0"></tbody></table></section>
+<section><h3>Already in Global</h3><table class="stack"><thead><tr><th>Update<th>Korea<th>Global<th>Wait</tr></thead><tbody id="rl1"></tbody></table></section>
+<section><h3>Only seen in Global notes</h3><p><small>We found no Korean note for these. Korea may have had them under another name or before the notes we read.</small></p><table class="stack"><thead><tr><th>Update<th>Global</tr></thead><tbody id="rl2"></tbody></table></section></div>
+<div id="p-help" hidden><h2>Help</h2>
+<div class="help"><section><h3>Start here</h3>
+<ol><li>Pick your class at the top of the page.</li><li>Pick a level next to it to see players closer to yours, or stay on Top players.</li><li>Open <a data-go="popular">Most used</a> to see which lines they choose.</li><li>Open <a data-go="mine">Compare mine</a> and enter your own gear to get a short list of what to fix next.</li></ol>
+<p>The top players are far ahead of most of us. Copy which stats they choose, not their numbers or stars.</p>
+<p>The sun or moon button at the top switches between light and dark.</p></section>
+<section><h3>What the marks on an item mean</h3><dl class="key">
+<dt><b class="r" style="--g:var(--L)">L</b><b class="r" style="--g:var(--E)">E</b></dt><dd>Ranks of its options: Rare, Epic, Unique or Legendary. With two letters, the first is Potential and the second is Bonus Potential.</dd>
+<dt><b class="ny">*</b></dt><dd>Global does not have this yet. Pick the * to see when we think it will come. We only mark what we could match to a Korean patch note, so some things may be missing a mark.</dd>
+<dt><span class="tile"><span class="st">25</span></span></dt><dd>Star Force stars.</dd>
+<dt><span class="tile"><span class="eb">10</span></span></dt><dd>Engraved emblem level. On phones, tap the item to see it.</dd>
+<dt><span class="tile chaos em sw"></span></dt><dd>A gold frame means the item has an engraved emblem. Purple and pink is for AbsoLab, Arcane Umbra and Genesis.</dd>
+<dt><span class="tile leg em sw"></span></dt><dd>Green is for other Legendary items with an emblem. This includes Mythic and Ancient gear, which the data does not tell apart.</dd>
+<dt><span class="tile sw" style="--g:var(--U)"></span></dt><dd>A plain tile has no emblem. Its border shows the item's grade.</dd></dl></section>
+<section><h3>What each tab shows</h3><dl>
+<dt>Player gear</dt><dd>One player's whole set. Pick a piece to see every option on it.</dd>
+<dt>Stats and sets</dt><dd>The stats these players reach, their jewels and their set effects. Type in your own stats to see how close you are.</dd>
+<dt>HEXA</dt><dd>The level of each HEXA node, grouped like the game. "Middle" is the middle player and "lowest" is the lowest level any of them has.</dd>
+<dt>Most used</dt><dd>The most common lines and stars on each piece. Rings are grouped together, and so are necklaces. Choose "All classes" at the top to compare one piece across every class.</dd>
+<dt>Compare mine</dt><dd>Your gear, jewels, set effects, HEXA and stats against theirs. Fill in as much as you like.</dd>
+<dt>Release dates</dt><dd>When Korea and Global each got an update, and a guess for the ones Global is still waiting for. It is the same for every class.</dd></dl></section>
+<section><h3>Saving and moving your gear</h3>
+<p>Saves live in this browser only. Clearing your browser data deletes them, so export a file if you want to keep one.</p>
+<p>Load, Import and Clear first keep what you had as "Before last change".</p>
+<p>The file uses the same layout as the Korean NEXON Open API, with English names. Import also accepts that API's own responses, one at a time or together. If a response holds several gear sets, the one with the fewest farming lines is used.</p>
+<p>NEXON has no API for Global servers yet. If one arrives, its layout may differ.</p></section>
+<section><h3>Boss sets and farming sets</h3>
+<p>Players save several gear sets. We call a set farming when at least 15% of its Potential lines are EXP, Item Drop or Meso Drop. Any other set counts as a boss set.</p>
+<p>Switch between them at the top of the page. The switch is greyed out on Compare mine, which always uses boss sets, and on HEXA, which is the same for both.</p></section>
+<section><h3>About the data</h3>
+<p>All the gear, stats and HEXA data comes from NEXON's Korean API, so it shows players on Korean servers. An English version of the API doesn't exist yet, which means this may not be a perfect comparison with your server.</p>
+<p>The players are the top of each class in the Korean combat power ranking<span id="date"></span>. Most classes have only a few players, so one unusual player can skew the result.</p>
+<p>The level groups hold about 5 players per class, spread over the levels in the group. They come from the Korean combat power, dojo and level rankings, so they are still among the stronger players at their level. A group is greyed out when we found fewer than 3 players of that class.</p>
+<p>Names are translated from Korean and may differ in your game. Your server may also have different items and options.</p>
+<p>HEXA names come from the PC version of MapleStory. A few had no match there and are translated directly.</p></section>
+<section><h3>Where the release dates come from</h3>
+<p>We read NEXON's official Korean and Global patch notes, mostly from June 2024 on, and matched them by hand and with AI. Each Global date links to its note. We have no web links for the Korean notes.</p>
+<p>The estimates are ours, not NEXON's. They use how long earlier updates took to reach Global, and count the ones still waiting. Classes, areas, bosses and dungeons form one group, and systems and small improvements the other.</p>
+<p>"Later than usual" means it has already waited longer than most updates like it. It may come late, under another name, or never. "Not in Global" only means we didn't find it in the Global notes.</p></section>
+<section><h3>Privacy</h3>
+<p>No player names, servers or ranks are stored here, and players are listed in random order. What you type or import stays in your browser. Fonts load from Google Fonts.</p></section>
+<section><h3>Copyright and credits</h3>
+<p>Data based on NEXON Open API.</p>
+<p>MapleStory M, its name, item pictures and other game content belong to NEXON and its licensors. They appear here only to identify the items.</p>
+<p>This is a free fan-made page. It is not made, endorsed or sponsored by NEXON. Item backgrounds were redrawn for this page and are not game files.</p>
+<p>Built with help from Claude (AI). Fonts: Fredoka and Nunito Sans, under the SIL Open Font License.</p></section></div></div>
+</main>
+<footer><p class="w"><small>Data based on NEXON Open API. A fan-made page, not made or endorsed by NEXON. <a data-go="help">Help and credits</a></small></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const NAME={ring:'Rings',necklace:'Necklaces',eye:'Eye accessory',face:'Face accessory'},cap=s=>NAME[s]||(s[0].toUpperCase()+s.slice(1)).replace(/(\d)$/,' $1');
+const TABS=['stats','popular','players','mine','hexa','all','releases','help'];const FREE=t=>t==='help'||t==='releases'; // tabs that are the same for every class
+let D=[],TOP=[],lv='',asked=0,note='',BANDS=null,cur,tab='players',set='boss',piece='weapon',every=false,P=null,I={},mine={},saves=[];
+try{mine=JSON.parse(localStorage.getItem('maplem-gear'))||{};saves=JSON.parse(localStorage.getItem('maplem-saves'))||[]}catch{}
+const num=l=>l[2].toLocaleString('en-US',{maximumFractionDigits:l[3]?1:0})+l[3];
+const cell=ls=>ls?.length?`<b>${esc(ls[0][0])}</b><small>about ${num(ls[0])} a line${ls[1]?.[1]>=20?`, or ${esc(ls[1][0])}`:''}</small>`:'<small>no data</small>';
+const tr=(name,g)=>`<tr><td>${name}</td><td data-l="Potential">${cell(g?.pot)}</td><td data-l="Bonus">${cell(g?.bonus)}</td><td data-l="Stars">${g?g.star+'★':'–'}</td></tr>`;
+const want=ls=>ls?.length&&ls[0][1]>=50?ls[0]:null;
+const ln=(ls,x=()=>'')=>(ls||[]).map(l=>`<div class="ln"><span>${esc(l[0])}${x(l[0])}</span><span>${esc(l[1])}</span></div>`).join('');
+const chip=g=>g?`<b class="r" style="--g:var(--${g})">${g}</b>`:'',pic=i=>I[i.icon]?`<img alt="" src="data:image/png;base64,${I[i.icon]}">`:'';
+// Things Global does not have yet get a * that links to their estimate. It goes away once releases.json has a Global date.
+const NOTYET={ascent:'Ascent skills',core:'New HEXA mastery and common cores',mastery:'Equipment Mastery',star:'Star Force 25+ extra effect',Kalos:'Kalos the Guardian',Kaling:'Kaling'};
+let RL;const waits=n=>!!RL?.items.some(x=>x.n===n&&x.k&&!x.g),ny=n=>waits(n)?`<a class="ny" href="#releases/${slug(n)}" title="Not in Global yet. See our estimate" aria-label="Not in Global yet: ${esc(n)}. See our estimate">*</a>`:'';
+const soul=n=>ny(NOTYET[/ (Kalos|Kaling) Soul/.exec(n)?.[1]]),node=(k,i)=>ny(k==='Skill'&&i===1?NOTYET.ascent:k==='Mastery'&&i===1||k==='Common'?NOTYET.core:'');
+const part=(t,g,h,note,x='')=>h?`<div><h3>${chip(g)}${t}${note?`<i>${esc(note)}</i>`:''}${x}</h3>${h}</div>`:'';
+// Same places as the in-game Item page. A cell with two slots shows whichever is worn.
+const GRID=[['weapon','secondary','hat','gloves','outfit top','bottom','shoulder','shoes','belt','cape'],['medal','badge','emblem','face','eye','title'],['necklace1','necklace2','ring1','ring2','ring3','ring4','pocket','earrings']];
+const LET={Rare:'R',Epic:'E',Unique:'U',Legendary:'L'};
+// AbsoLab and Arcane Umbra are both Chaos rank in the game. Genesis is assumed to be; NEXON's data has no rank field.
+const rank=i=>(/^(AbsoLab|Arcane Umbra|Genesis(?! Badge)) /.test(i.name)?'chaos':i.grade==='Legendary'?'leg':'')+(i.emb?' em':'');
+function tile(c,g){const s=c.split(' ').find(x=>g[x]),i=g[s];if(!i)return`<button class="tile" disabled>${cap(c.split(' ')[0])}</button>`;
+ const rs=i.pg||i.bg?[i.pg,i.bg]:[i.xg];
+ return`<button class="tile ${rank(i)}" data-p="${s}" title="${esc(i.name)}" aria-label="${esc(cap(s)+': '+i.name+(i.star?`, ${i.star} stars`:'')+(i.emb?`, emblem level ${i.emb[1]}`:''))}" style="--g:var(--${LET[i.grade]||'N'})">${pic(i)}<span class="rs">${rs.map(chip).join('')}</span>${i.emb?`<span class="eb">${i.emb[1]}</span>`:''}${i.star?`<span class="st">${i.star}</span>`:''}${i.lv>1?`<span class="lv">Lv. ${i.lv}</span>`:''}</button>`}
+function item(){const g=P?.[$('who').value]?.[set]?.items,i=g?.[piece],box=$('item');box.hidden=!i;if(!i)return;
+ for(const b of $('tiles').querySelectorAll('[data-p]'))b.setAttribute('aria-expanded',b.dataset.p===piece);
+ const more=part('Mastery','',i.mas&&(ln((i.mas[1]||[]).map(x=>['Points in '+x[0],x[1]]))||' '),`level ${i.mas?.[0]}`,ny(NOTYET.mastery))+part('Star bonus','',ln(i.starb),'',i.star>=25?ny(NOTYET.star):'')+part('Upgrades left','',i.left&&ln([['Star upgrades',i.left]]))+part(i.stats?'Total stats':'Stats before stars','',ln(i.stats||i.plain));
+ box.innerHTML=`<div class="hd ${rank(i)}">${pic(i)}<div><h2>${esc(i.name)}</h2><p>${esc([cap(piece),i.grade,i.lv>1&&'level '+i.lv,i.star&&i.star+'★'].filter(Boolean).join(', '))}</p></div></div><div class="parts">`+
+  part('Potential',i.pg,ln(i.pot))+part('Bonus Potential',i.bg,ln(i.bonus))+part('Extra options',i.xg,ln(i.extra))+part('Engraved emblem','',i.emb&&(ln(i.emb[2])||' '),i.emb&&`${i.emb[0]} Lv. ${i.emb[1]}`)+part('Soul','',i.soul&&(ln(i.soul[1])||' '),i.soul?.[0],soul(i.soul?.[0]))+
+  (i.pot||i.extra?`<details><summary>Stats and upgrades</summary><div class="parts">${more}</div></details>`:more)+'</div>'}
+const count=(v,f,x)=>{const m={};for(const i of v){const k=f(i);if(k)m[k]=(m[k]||0)+1}return ln(Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,'×'+n]),x)||'<small>none</small>'};
+function player(){const g=P?.[$('who').value]?.[set];$('pg').hidden=$('sum').hidden=!g;
+ $('pmsg').textContent=g?'':P?.length?`This player has no saved ${set==='boss'?'boss':'farming'} set.`:P?'No gear data for this class.':$('pmsg').textContent;if(!g)return;
+ const e=Object.entries(g.items),v=e.map(x=>x[1]);if(!g.items[piece])piece=e[0][0];
+ $('tiles').innerHTML=GRID.map(c=>`<div>${c.map(x=>tile(x,g.items)).join('')}</div>`).join('');
+ $('sum').style.setProperty('--n',g.jewels.length?4:3);$('sum').innerHTML=`${g.jewels.length?`<div><h3>Jewel page</h3>${count(g.jewels,j=>`${j[0]}: ${j[1]} ${j[2]}`)}</div>`:''}<div><h3>All engraved emblems</h3>${count(v,i=>i.emb&&`${i.emb[0]} Lv. ${i.emb[1]}`)}</div><div><h3>All souls</h3>${count(v,i=>i.soul?.[0],soul)}</div><div><h3>Soul set bonus</h3>${ln(g.soulset)||'<small>none</small>'}</div>`;item()}
+function load(c){P=null;$('who').innerHTML='<option>Player 1</option>';$('pmsg').textContent='Loading gear…';player();
+ fetch(`gear/${lv&&lv+'/'}${slug(c.en)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(c!==cur)return;P=d.players;I=d.icons;$('who').innerHTML=P.map((_,i)=>`<option value="${i}">Player ${i+1}</option>`).join('');player();paint();if(tab==='stats')jewels()}).catch(()=>{if(c===cur)$('pmsg').textContent='The gear did not load. Reload the page to try again.'})}
+const big=n=>n>=1e9?+(n/1e9).toFixed(1)+' billion':n>=1e6?+(n/1e6).toFixed(1)+' million':n.toLocaleString('en-US');
+// Damage first; the rest shows when a set is opened.
+const KEY=['Final DMG','Boss ATK','Crit DMG','DEF Ignore','Max DMG','EXP','Party EXP','Crit Rate','MAG ATK','PHY ATK','MAG DMG','PHY DMG'];
+const blank=()=>({v:2,gear:{},stats:{},jewels:[],sets:{},hexa:{}}),my=()=>mine[slug(cur.en)]??=blank(),S=()=>my().stats;
+const paint=()=>{for(const e of document.querySelectorAll('[data-ic]'))e.innerHTML=pic({icon:e.dataset.ic})};
+const read=t=>{const m=String(t).replace(/[,\s]/g,'').match(/^(\d*\.?\d+)([kmb]?)/i);return m?m[1]*({k:1e3,m:1e6,b:1e9}[m[2].toLowerCase()]||1):0};
+const pct=(v,mid)=>{const n=read(v);return n?`${n/mid<.1?(n/mid*100).toFixed(1):Math.round(n/mid*100)}% of the middle`:''};
+function jewels(){const j=cur.jewels[set];$('jew').innerHTML=j?j.top.map(x=>`<div class="jw">${pic({icon:x[3]})}<span><b>${esc(x[0])}</b><small>${esc(x[1])} ${esc(x[2])} each</small></span><span>${x[4]}%</span></div>`).join('')+`<p><small>Share of the jewels in the ${set==='boss'?'bossing':'farming'} pages of ${j.who} players.</small></p>`+(cur.jewels.bonus?`<h3 style="margin-top:20px">Jewel set bonus</h3>${ln(cur.jewels.bonus)}<p><small>The bonus most of them have active.</small></p>`:''):'<p>No jewel data for this set.</p>'}
+function stats(){const c=cur,t=c.stats,e=c.sets[set],my=mine[slug(c.en)]?.stats||{};
+ $('sth').textContent='Stats in boss gear';
+ $('stat').innerHTML=`<table class="stack"><thead><tr><th>Stat<th>Middle player<th>Lowest to highest<th>Yours</tr></thead><tbody>${t.rows.map(([n,a,m,z],i)=>`<tr><td>${n}</td><td data-l="Middle"><b>${big(m)}</b></td><td data-l="Range">${a===z?'<small>all about the same</small>':`${big(a)} to ${big(z)}`}</td><td data-l="Yours"><input id="s-${i}" data-n="${n}" data-m="${m}" inputmode="text" autocomplete="off" aria-label="Your ${n}" value="${esc(my[n]||'')}"><small class="pc" role="status">${pct(my[n]||'',m)}</small></td></tr>`).join('')}</tbody></table><p><small>${t.who?`Combat power is each player's ranked best${lv?', or what they had on when checked':''}. The other rows come from the ${t.who===1?'one player':t.who+' players'} seen in boss gear. Numbers are rounded.`:'Combat power is each player\'s ranked best. Nobody in this class had boss gear on when checked, so the other stats are missing for now.'}</small></p>`;
+ jewels();
+ $('effn').textContent=e.who?`${e.who===1?'One player':e.who+' players'} had ${set==='boss'?'boss':'farming'} gear on when checked. Open a set for its full bonus.`:`Nobody in this class had ${set==='boss'?'boss':'farming'} gear on when checked. Try the other set.`;
+ $('eff').innerHTML=e.rows.map(x=>{const k=KEY.map(k=>x.eff.find(l=>l[0]===k)).filter(Boolean).slice(0,4);return`<details><summary><span>${esc(x.name)}</span><u>${x.who} of ${e.who}</u><small>${x.n} ${x.n>1?'pieces':'piece'}${k.length?': '+esc(k.map(l=>l.join(' ')).join(', ')):''}</small></summary>${ln(x.eff)}</details>`}).join('')}
+
+/* --- Compare mine --- Lines are the only record of a piece: "2 of 3" just writes two lines of the favourite stat. */
+const SLOTS=['weapon','secondary','emblem','gloves','shoulder','hat','outfit','belt','cape','shoes','ring1','ring2','ring3','ring4','necklace1','necklace2'],OTHER=['top','bottom','eye','face','earrings','pocket','badge','medal','title'];
+const LINES=['MAG DMG','PHY DMG','Boss ATK','Crit Rate','Crit DMG','Final DMG','DEF Ignore','MAG ATK','PHY ATK','Max HP','Max MP','EXP','Item Drop','Meso Drop','HP Recovery','MP Recovery','ACC','EVA','Boss DEF','Crit Resist'],JSTAT=['Crit DMG','MAG DMG','Boss ATK','PHY DMG','MAG ATK','PHY ATK','EXP','Item Drop','Speed','Jump'],FARM=['EXP','Item Drop','Meso Drop'];
+const RANKS=[['','?'],['R','Rare'],['E','Epic'],['U','Unique'],['L','Legendary']],KINDS=['Skill','Mastery','Boost','Common'];
+const target=s=>cur.boss[s.replace(/\d$/,'')],has=ls=>(ls||[]).some(l=>l[0]);
+const hit=(l,w)=>l[0]===w[0]&&(!l[1]||(w[3]?/%/.test(l[1])||read(l[1])<=100:!/%/.test(l[1])));
+const hits=(ls,w)=>(ls||[]).filter(l=>hit(l,w)).length;
+const fill=(ls,w,n)=>{const old=ls||[],a=old.filter(l=>hit(l,w)).slice(0,n);while(a.length<n)a.push([w[0],'']);a.push(...old.filter(l=>l[0]&&!hit(l,w)));while(a.length<3)a.push(['Other','']);return a.slice(0,3)};
+// Older versions of this page kept only counts, with rings and necklaces grouped.
+function migrate(){for(const[k,o]of Object.entries(mine)){const c=TOP.find(x=>slug(x.en)===k);if(!c||!o||o.v===2)continue;const n=blank();n.stats=o.stats||{};
+ for(const[s,a]of Object.entries(o)){const t=c.boss[s];if(!t||!a)continue;const g=n.gear[t&&/^(ring|necklace)$/.test(s)?s+1:s]={};if(a.g)g.g=a.g;for(const[q,l]of[['pot','potl'],['bonus','bonl']]){const w=want(t[q]);if(w&&a[q]!==undefined&&a[q]!=='')g[l]=fill([],w,+a[q])}}mine[k]=n}}
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},save=()=>put('maplem-gear',mine);
+const io=t=>$('io').textContent=t;
+function next(){const m=my(),o=[];let any=false;
+ for(const s of SLOTS){const t=target(s),a=m.gear[s];if(!t||!a)continue;for(const[k,q,l]of[['potl','pot','Potential'],['bonl','bonus','Bonus Potential']]){const w=want(t[q]);if(!w||!has(a[k]))continue;any=true;const n=3-hits(a[k],w);if(n<1)continue;const low=q==='pot'&&(a.g==='R'||a.g==='E');o.push([n*(w[3]?w[2]:5)*(low?1.5:1),`<b>${cap(s)}, ${l}:</b> get ${n} more ${esc(w[0])} ${n>1?'lines':'line'}${low?'. Low rank, so cheap cubes still work':''}.`])}}
+ const j=cur.jewels.boss?.top[0];if(j&&j[4]>=50&&m.jewels.some(x=>x?.stat)){any=true;const n=Math.round(j[4]/20)-m.jewels.filter(x=>x?.stat===j[1]).length;if(n>0)o.push([n*read(j[2]),`<b>Jewels:</b> get ${n} more ${esc(j[0].split(' ')[0])} ${n>1?'jewels':'jewel'} with ${esc(j[1])}.`])}
+ o.sort((a,b)=>b[0]-a[0]);$('next').innerHTML=o.slice(0,5).map(x=>`<li>${x[1]}</li>`).join('');
+ $('none').textContent=o.length?'':any?'Every piece you entered already matches.':'Fill in a piece to get your list. Weapon, gloves and shoulder are good ones to start with.'}
+const opts=(a,v='')=>{const l=a.map(x=>Array.isArray(x)?x:[x,x||'–']);if(v!==''&&!l.some(x=>x[0]===v))l.push([v,v]);return l.map(([x,t])=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(t)}</option>`).join('')};
+// data-f is the place in my() a field writes to.
+const inp=(f,v,label,ph='',x='')=>`<input data-f="${esc(f)}" value="${esc(v??'')}" placeholder="${esc(ph)}" aria-label="${esc(label)}" autocomplete="off" maxlength="60" ${x}>`,pick=(f,a,v,label,x='')=>`<select data-f="${esc(f)}" aria-label="${esc(label)}" ${x}>${opts(a,v)}</select>`,N='inputmode="numeric"';
+const cnt=(s,k,q,l,cls)=>{const w=want(target(s)?.[q]),a=my().gear[s]?.[k],n=w&&has(a)?''+hits(a,w):'';return`<div class="${cls}"><label for="m-${s}-${q}"><small title="${l}">${l==='Potential'?'':'Bonus '}${w?esc(w[0]):'no favourite'}</small></label><select id="m-${s}-${q}" data-c="${s}|${k}|${q}" aria-label="${cap(s)}, ${l} lines that match"${w?'':' disabled'}>${opts([['','?'],['0','0 of 3'],['1','1 of 3'],['2','2 of 3'],['3','3 of 3']],n)}</select></div>`};
+let open=new Set();
+function row(s){const a=my().gear[s]||{},t=target(s),c=esc(cap(s)),on=open.has(s);
+ return`<b>${c}</b>${t?cnt(s,'potl','pot','Potential','p')+cnt(s,'bonl','bonus','Bonus Potential','q'):''}<div><small>Rank</small>${pick(`gear|${s}|g`,RANKS,a.g,cap(s)+' Potential rank',`id="m-${s}-g"`)}</div><div><small>★${t?.star?` (${Math.round(t.star)})`:''}</small>${inp(`gear|${s}|star`,a.star,cap(s)+' stars','',N)}</div><button class="mo" data-x="${s}" aria-expanded="${on}" aria-label="${c}, exact lines">${on?'−':'+'}</button>`}
+function exact(s){const a=my().gear[s]||{},t=target(s),f='gear|'+s+'|',grp=(k,n,l,w)=>`<div><b>${l}</b>${Array.from({length:n},(_,i)=>`<div class="l">${pick(f+k+'|'+i+'|0',['',...LINES,'Other'],a[k]?.[i]?.[0],`${l} line ${i+1}`)}${inp(f+k+'|'+i+'|1',a[k]?.[i]?.[1],`${l} line ${i+1} value`,w?num(w):'')}</div>`).join('')}</div>`;
+ return`<div class="f3"><label><small>Item name</small>${inp(f+'name',a.name,'Item name')}</label><label><small>Level</small>${inp(f+'lv',a.lv,'Item level','',N)}</label><label><small>Bonus rank</small>${pick(f+'bg',RANKS,a.bg,'Bonus Potential rank')}</label></div>${grp('potl',3,'Potential',want(t?.pot))}${grp('bonl',3,'Bonus Potential',want(t?.bonus))}${grp('extra',2,'Extra options')}<div><b>Emblem and soul</b><div class="l">${inp(f+'emb|0',a.emb?.[0],'Emblem name','Emblem name')}${inp(f+'emb|1',a.emb?.[1],'Emblem level','Level',N)}</div><div style="margin-top:6px">${inp(f+'soul',a.soul,'Soul name','Soul name')}</div></div>`}
+const piece2=s=>`<div data-g="${s}"><div class="gr${target(s)?'':' sm'}">${row(s)}</div><div class="ex"${open.has(s)?'':' hidden'}>${open.has(s)?exact(s):''}</div></div>`;
+const half=(id,a)=>{const n=Math.ceil(a.length/2);$(id).innerHTML=`<div>${a.slice(0,n).map(piece2).join('')}</div><div>${a.slice(n).map(piece2).join('')}</div>`};
+function own(){const m=my(),c=cur,js=c.jewels.boss,ss=c.sets.boss;half('gears',SLOTS.filter(target));half('others',[...SLOTS.filter(s=>!target(s)),...OTHER]);
+ $('mj').innerHTML=(js?`<p><small>Theirs: ${js.top.slice(0,3).map(x=>`${esc(x[0])}, ${esc(x[1])} ${esc(x[2])} (${x[4]}%)`).join('; ')}</small></p>`:'<p><small>No jewel data for this class yet.</small></p>')+[0,1,2,3,4].map(i=>{const j=m.jewels[i]||{},f=`jewels|${i}|`,l=`Jewel ${i+1} `;return`<div class="jr">${pick(f+'color',[['','Colour'],'Yellow','Green','Blue','Red','Purple'],j.color,l+'colour')}${pick(f+'grade',[['','Grade'],'SSS','SS','S','A','B','C'],j.grade,l+'grade')}${pick(f+'stat',[['','Stat'],...JSTAT],j.stat,l+'stat')}${inp(f+'val',j.val,l+'value','4.5%')}</div>`}).join('');
+ const theirs=new Set(ss.rows.map(x=>x.name));$('ms').innerHTML=`<p><small>${ss.who?'How many pieces of each set you wear.':'Nobody in this class had boss gear on when checked, so there are no sets to compare.'}</small></p>`+ss.rows.map(x=>`<div class="rw"><span><b>${esc(x.name)}</b><small>${x.n} ${x.n>1?'pieces':'piece'}, worn by ${x.who} of ${ss.who}</small></span>${inp('sets|'+x.name,m.sets[x.name],x.name+', pieces you wear','0',N)}</div>`).join('')+Object.entries(m.sets).filter(([n,v])=>v&&!theirs.has(n)).map(([n,v])=>`<div class="rw"><span><b>${esc(n)}</b><small>none of them wear this</small></span>${inp('sets|'+n,v,n+', pieces you wear','0',N)}</div>`).join('');
+ $('mh').innerHTML=KINDS.flatMap(k=>(c.hexa[k]||[]).map((l,i)=>`<div class="rw ic"><span data-ic="${esc(l[3])}"></span><span><b>${esc(l[2])}${node(k,i)}</b><small>${k}, middle ${l[0]}</small></span>${inp(`hexa|${k} ${i+1}`,m.hexa[k+' '+(i+1)],l[2]+', your level','0',N)}</div>`)).join('')||'<p>No HEXA data for this class.</p>';
+ $('mt').innerHTML=c.stats.rows.map(([n,,mid])=>`<div class="rw st"><span><b>${n}</b><small>middle ${big(mid)}</small></span><span>${inp('stats|'+n,m.stats[n],'Your '+n)}<small class="pc" data-m="${mid}">${pct(m.stats[n]||'',mid)}</small></span></div>`).join('');
+ list();paint();next()}
+function list(){$('svl').innerHTML=saves.map((x,i)=>`<div class="sv"><span><b>${esc(x.name)}</b><small>${esc(TOP.find(c=>slug(c.en)===x.cls)?.en||x.cls)}, ${esc(x.date)}</small></span><button data-do="load" data-i="${i}">Load</button><button data-do="exp" data-i="${i}">Export</button><button data-do="del" data-i="${i}">Delete</button></div>`).join('')}
+const copy=x=>JSON.parse(JSON.stringify(x)),empty=m=>!JSON.stringify([m.gear,m.stats,m.jewels,m.sets,m.hexa]).match(/:"[^"]|:[1-9]|\["[^"]/),KEEP='Before last change';
+function store(name){const x={name,cls:slug(cur.en),date:new Date().toLocaleDateString('en-CA'),data:copy(my())},i=saves.findIndex(s=>s.name===name&&(name===KEEP||s.cls===x.cls));if(i<0)saves.push(x);else saves[i]=x;list();return put('maplem-saves',saves)}
+const keep=()=>empty(my())||store(KEEP);
+// Same keys as the NEXON Open API, with English values.
+function api(m,c){const line=(l,i)=>({option_no:i+1,option_name:l[0],option_value:l[1]||null}),ls=a=>(a||[]).filter(l=>l?.[0]).map(line),gr=g=>g?''+('REUL'.indexOf(g)+1):null;
+ const items=[...SLOTS,...OTHER].filter(s=>m.gear[s]&&!empty({gear:m.gear[s]})).map(s=>{const a=m.gear[s],k=s.match(/^(ring|necklace)(\d)$/),page=k?(k[1]==='ring'?'Ring':'Necklace'):cap(s);
+  return{item_name:a.name||null,item_equipment_page_name:page,item_equipment_slot_name:k&&k[2]>1?`${page} (slot ${k[2]})`:page,item_grade:a.grade||null,starforce_upgrade:a.star?''+read(a.star):null,equipment_level:a.lv?read(a.lv):null,item_additional_option_grade:gr(a.xg),item_potential_option_grade:gr(a.g),item_additional_potential_option_grade:gr(a.bg),item_additional_option:ls(a.extra),item_potential_option:ls(a.potl),item_additional_potential_option:ls(a.bonl),soul_equipment_flag:a.soul?'1':'0',soul_info:a.soul?{soul_name:a.soul,soul_option:null}:null,emblem_info:a.emb?.[0]||a.emb?.[1]?{emblem_name:a.emb[0]||null,emblem_level:read(a.emb[1])||null,emblem_option:null}:null}});
+ return{format:'maplem-gear',version:1,'character/basic':{character_class:c.en},'character/item-equipment':{character_class:c.en,use_preset_no:1,item_equipment:items,equipment_preset:[]},
+ 'character/stat':{stat:Object.entries(m.stats).filter(x=>read(x[1])).map(([n,v])=>({stat_name:n,stat_value:''+Math.round(read(v))}))},
+ 'character/jewel':{use_jewel_page_no:1,use_jewel_set_option:null,jewel_equipment:[{jewel_page_no:1,jewel_info:m.jewels.flatMap((j,i)=>j&&(j.color||j.grade||j.stat)?[{slot_no:i+1,jewel_name:[j.grade,j.color,'Jewel'].filter(Boolean).join(' '),jewel_grade:j.grade||null,jewel_color:j.color||null,jewel_option:j.stat?`${j.stat} ${j.val||''}`.trim():null}]:[])}]},
+ 'character/set-effect':{set_info:Object.entries(m.sets).filter(x=>read(x[1])).map(([n,v])=>({set_name:n,set_count:read(v),set_option:null}))},
+ 'character/hexamatrix-skill':{hexamatrix_skill:Object.entries(m.hexa).filter(x=>read(x[1])).map(([k,v])=>{const[t,n]=k.split(' ');return{slot_no:+n,slot_level:read(v),skill_type:t+' Core',skill_name:c.hexa[t]?.[n-1]?.[2]||null}})}}}
+let terms;
+async function parse(text){let o;if(text.length>2e6)throw Error('That is too large to be a gear file.');try{o=JSON.parse(text)}catch{throw Error('That is not a complete gear file. Export it again, or copy all of the text.')}
+ if(!o||typeof o!=='object')throw Error('There is no gear in that file.');
+ if(!terms)try{const r=await fetch('terms.json');if(!r.ok)throw 0;terms=await r.json()}catch{if(/[가-힣]/.test(text))throw Error('The Korean word list did not load. Try again in a moment.')}
+ const T=terms||{},own=Object.hasOwn,arr=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object').slice(0,60):[],str=v=>v==null||typeof v==='object'?'':String(v).trim().slice(0,60),say=(k,v)=>{v=str(v);return T[k]&&own(T[k],v)?T[k][v]:v},int=(v,z)=>{const n=Math.round(read(str(v)));return n>0?''+Math.min(n,z):''},val=v=>{v=str(v);return/^[\d.,]+%?$/.test(v)?v:''};
+ const home=k=>[o,...Object.values(o)].find(x=>x&&typeof x==='object'&&own(x,k)&&Array.isArray(x[k])),get=k=>home(k)?.[k];
+ const rank=v=>{v=say('grade',v);return'REUL'[v-1]||LET[v]||''},lines=(a,n)=>{const r=arr(a).slice(0,n).map(l=>{const s=say('stat',l.option_name),v=val(l.option_value);return[s||(v?'Other':''),v]});return r};
+ const slotOf=v=>{v=say('slot',v).toLowerCase();if([...SLOTS,...OTHER].includes(v))return v;const m=v.match(/^(ring|necklace|pendant)s?\D*(\d)?/);if(m)return(m[1]==='ring'?'ring':'necklace')+(m[2]||1);const w=v.split(' ')[0];return{overall:'outfit',cap:'hat',glove:'gloves',shoe:'shoes',earring:'earrings'}[w]||w};
+ const n={},did=[],eq=home('item_equipment');
+ if(eq){const all=[eq,...arr(eq.equipment_preset)].map(x=>arr(x.item_equipment)).filter(a=>a.length),big=Math.max(0,...all.map(a=>a.length)),farm=a=>{const l=a.flatMap(i=>[...lines(i.item_potential_option,3),...lines(i.item_additional_potential_option,3)]);return l.filter(x=>FARM.includes(x[0])).length/(l.length||1)};
+  const best=all.filter(a=>a.length>=big/2).sort((a,b)=>farm(a)-farm(b))[0]||[];n.gear={};let k=0;
+  for(const i of best){const s=slotOf(i.item_equipment_slot_name);if(!SLOTS.includes(s)&&!OTHER.includes(s))continue;k++;
+   n.gear[s]={name:say('names',i.item_name),grade:say('grade',i.item_grade),lv:int(i.equipment_level,999),star:int(i.starforce_upgrade,99),g:rank(i.item_potential_option_grade),bg:rank(i.item_additional_potential_option_grade),xg:rank(i.item_additional_option_grade),potl:lines(i.item_potential_option,3),bonl:lines(i.item_additional_potential_option,3),extra:lines(i.item_additional_option,2),emb:i.emblem_info?[say('names',i.emblem_info.emblem_name),int(i.emblem_info.emblem_level,99)]:[],soul:say('names',i.soul_info?.soul_name)}}
+  if(k)did.push(k+(k>1?' pieces':' piece'));else delete n.gear}
+ const st=arr(get('stat'));if(st.length){n.stats={};for(const x of st){const k=say('stat',x.stat_name).replaceAll('|','/'),v=read(str(x.stat_value));if(k&&k!=='__proto__'&&v)n.stats[k]=Math.min(v,1e13).toLocaleString('en-US')}const k=Object.keys(n.stats).length;if(k)did.push(k+(k>1?' stats':' stat'));else delete n.stats}
+ const je=home('jewel_equipment');if(je){const ps=arr(je.jewel_equipment).map(p=>({no:p.jewel_page_no,j:arr(p.jewel_info).slice(0,5).map(x=>{const m=str(x.jewel_option).match(/^(.*?)\s*([\d.,]+%?)?$/);return{color:say('color',x.jewel_color),grade:str(x.jewel_grade),stat:say('stat',m[1]),val:m[2]||''}})})).filter(p=>p.j.length),use=ps.find(p=>p.no===je.use_jewel_page_no)||ps[0],f=p=>p.j.filter(x=>FARM.includes(x.stat)).length,d=p=>p.j.filter(x=>/DMG|ATK/.test(x.stat)).length;
+  const p=use&&f(use)>2?ps.find(q=>d(q)>2)||use:use;if(p){n.jewels=p.j;did.push(p.j.length+(p.j.length>1?' jewels':' jewel'))}}
+ const se=arr(get('set_info'));if(se.length){n.sets={};for(const x of se){const k=say('names',x.set_name).replaceAll('|','/'),v=int(x.set_count,30);if(k&&k!=='__proto__'&&v)n.sets[k]=''+Math.max(v,n.sets[k]||0)}did.push(se.length+(se.length>1?' set effects':' set effect'))}
+ const hx=arr(get('hexamatrix_skill'));if(hx.length){n.hexa={};for(const x of hx){const k=say('kind',x.skill_type).split(' ')[0],i=+x.slot_no;if(KINDS.includes(k)&&i>0&&i<9)n.hexa[k+' '+i]=int(x.slot_level,30)}did.push(hx.length+' HEXA levels')}
+ if(!did.length)throw Error('There is no gear in that file. Use a file exported here, or a response from the NEXON Open API.');
+ const cc=str([o,...Object.values(o)].find(x=>x&&typeof x==='object'&&own(x,'character_class'))?.character_class);return{n,did,cls:TOP.find(c=>c.en===cc||c.ko===cc),cc}}
+async function take(text){try{const{n,did,cls,cc}=await parse(text);if(cls&&cls!==cur)go(slug(cls.en),'mine');keep();Object.assign(my(),n);open.clear();const ok=save();own();
+ io(`Imported ${did.join(', ')} for ${cur.en}.${cc&&!cls?` The class "${cc}" is not one we know, so it went to ${cur.en}.`:''}${ok?'':' This browser is blocking storage, so it will be gone when you leave.'}`)}catch(e){io(e.message)}}
+let dl=null;const askDl=()=>{if(dl===null&&window.claude?.use){dl=0;Promise.resolve().then(()=>claude.use('downloads')).then(d=>dl=d||0,()=>{})}};
+async function out(m,c,name){if(empty(m))return io('There is nothing to export yet.');const data=JSON.stringify(api(m,c),null,1),filename=`maplem-${slug(c.en)}${name?'-'+slug(name):''}.json`;
+ if(window.claude?.use){if(!dl)return io('Downloads are not ready here. Try again in a moment, or use Copy as text.');try{await dl.save({filename,data});io('Exported '+filename+'.')}catch{io('The download was not saved. Copy as text works too.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);io('Exported '+filename+'.')}
+function hexa(){const c=cur,m=my().hexa,H={Skill:'Skill nodes',Mastery:'Mastery nodes',Boost:'Boost nodes',Common:'Common node'};
+ $('p-hexa').innerHTML=Object.keys(c.hexa).length?`<div id="hexa">${KINDS.filter(k=>c.hexa[k]?.length).map(k=>`<div class="${k}"><h3>${H[k]}</h3>${c.hexa[k].map((l,i)=>{const y=read(m[k+' '+(i+1)]||'');return`<div class="nd"><span class="hx"><u>${l[0]}</u><span data-ic="${esc(l[3])}"></span></span><span><b>${esc(l[2])}${node(k,i)}</b>${k==='Skill'?`<small>${['Origin','Ascent'][i]||''}</small>`:''}<small>Middle ${l[0]}, lowest ${l[1]}${y?`, yours ${y}`:''}</small></span></div>`}).join('')}</div>`).join('')}</div>`:'<p>No HEXA data for this class.</p>';paint()}
+const RT={class:'Classes',region:'Areas',boss:'Bosses',content:'Dungeons and quests',system:'Systems',qol:'Improvements',removal:'Removals'};
+const day=s=>new Date(s+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),mon=s=>day(s).replace(/^\d+ /,''),span=(a,b)=>mon(a)===mon(b)?mon(a):a.slice(0,4)===b.slice(0,4)?mon(a).slice(0,-5)+' to '+mon(b):mon(a)+' to '+mon(b);
+function wait(k,g){const d=Math.round((Date.parse(g)-Date.parse(k))/864e5);return Math.abs(d)<4?'Same time':d<0?'Global first':d<60?Math.round(d/7)+' weeks':Math.round(d/30.4)+' months'}
+function releases(id){
+ if(!RL){$('rlh').innerHTML='<p>The release dates did not load. Reload the page to try again.</p>';return}
+ if(!$('rlt').length){const t=Object.values(RL.test).reduce((a,x)=>({r:a.r+x.right,l:a.l+x.late,n:a.n+x.right+x.early+x.late}),{r:0,l:0,n:0}),w=RL.wait;
+  $('rlh').innerHTML=`<p>Half of new classes, areas, bosses and dungeons reached Global within about ${w.big.mid} months of Korea. For systems and improvements it was about ${w.small.mid} months.</p><p><b>The estimates are a fan guess, not NEXON's plan.</b> Tested on past updates, they were right ${t.r} times out of ${t.n}, and ${t.l} of the misses came later than we guessed.</p><p><small>Patch notes read up to ${day(RL.date)}.</small></p>`;
+  $('rlt').innerHTML='<option value="">All updates</option>'+Object.keys(RT).filter(k=>RL.items.some(x=>x.t===k)).map(k=>`<option value="${k}">${RT[k]}</option>`).join('')}
+ if(id)$('rlt').value='';const f=$('rlt').value,L=RL.items.filter(x=>!f||x.t===f),now=new Date().toISOString().slice(0,10),
+ nm=x=>`<td data-l="Update"><b>${esc(x.n)}</b><small>${esc(x.s)}${x.q?' The match is less certain.':''}</small>`,
+ gl=x=>`<td data-l="Global"><a href="https://forum.nexon.com/MapleStoryMGlobal/board_view?board=2690&thread=${+x.u}" target="_blank" rel="noopener">${day(x.g)}</a>`,
+ est=x=>x.t==='removal'?'Too few examples to guess':!x.w||x.w[1]<now?'Later than usual':span(x.w[0]<now?now:x.w[0],x.w[1]),
+ fill=(i,a,row)=>$(i).innerHTML=a.length?a.map(x=>`<tr id="r-${slug(x.n)}">${row(x)}</tr>`).join(''):'<tr><td>Nothing of this type.</td></tr>';
+ fill('rl0',L.filter(x=>!x.g).sort((a,b)=>b.k.localeCompare(a.k)),x=>nm(x)+`<td data-l="Korea">${day(x.k)}<td data-l="Estimate">${est(x)}`);
+ fill('rl1',L.filter(x=>x.g&&x.k).sort((a,b)=>b.g.localeCompare(a.g)),x=>nm(x)+`<td data-l="Korea">${day(x.k)}${gl(x)}<td data-l="Wait">${wait(x.k,x.g)}`);
+ fill('rl2',L.filter(x=>!x.k).sort((a,b)=>b.g.localeCompare(a.g)),x=>nm(x)+gl(x));
+ const h=id&&$('r-'+id);if(h){h.className='hit';h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}}
+function draw(){const c=cur,all=tab==='all',who=lv?`${c.n} Korean players at level ${c.lv[0]===c.lv[1]?c.lv[0]:c.lv[0]+'–'+c.lv[1]}`:`the top ${c.n} players`;
+ $('msg').hidden=!note;$('msg').textContent=note;levels();
+ for(const t of TABS)$('p-'+t).hidden=t!==tab;
+ for(const b of $('tabs').children){const t=b.dataset.t;b.hidden=every&&t!=='popular'&&!FREE(t);b.setAttribute('aria-pressed',t===(all?'popular':tab))}const fixed=['mine','hexa'].includes(tab)||FREE(tab);for(const b of $('set').children){b.disabled=fixed;b.title=fixed?'Not used on this tab':'';b.setAttribute('aria-pressed',b.dataset.s===(tab==='mine'?'boss':set))}
+ $('top').hidden=FREE(tab);$('sel').value=every?'all':slug(c.en);$('who').hidden=tab!=='players';$('slot').hidden=!all;
+ $('name').innerHTML=all?cap($('slot').value)+', every class':esc(c.en)+ny(c.en);
+ $('sub').textContent={popular:`What ${who} use most${lv?'':`, level ${c.lv[0]}–${c.lv[1]}`}. ${c.both} of ${c.n} save both sets.`,stats:`What ${who} reach, and the sets and jewels behind it.`,players:'Pick a piece to see everything on it. A gold frame means an engraved emblem. Letters are option ranks. Players are in random order.',mine:'Your gear against their boss sets. Enter what you know and skip the rest. It stays in this browser.',hexa:`The number on each node is the middle level among ${who}.`,all:lv?`What Korean players of each class use most at ${LV[lv]}.${D.length<TOP.length?' Classes with too few players are left out.':''}`:'What top players of each class use most.'}[tab]+(RL&&(['players','hexa','mine','all'].includes(tab)||waits(c.en))?' A * means Global does not have it yet. Pick it to see our estimate.':'');
+ if(tab==='popular')$('gear').innerHTML=Object.keys(c.boss).map(s=>tr(cap(s),c[set][s])).join('');
+ if(tab==='players')player();
+ if(tab==='stats')stats();
+ if(tab==='mine'){askDl();own()}
+ if(tab==='hexa')hexa();
+ if(tab==='releases')releases(location.hash.split('/')[1]);
+ if(all)$('cross').innerHTML=D.map(x=>tr(`<a href="#${slug(x.en)}/popular" style="color:inherit">${esc(x.en)}</a>${ny(x.en)}`,x[set][$('slot').value])).join('')}
+// Each level group is the same kind of file as classes.json, so choosing one only swaps D.
+const LV={290:'Lv. 290 and up',280:'Lv. 280–289',270:'Lv. 270–279',260:'Lv. 260–269',250:'Lv. 250–259'},got={},az=d=>d.sort((a,b)=>a.en.localeCompare(b.en));
+function levels(){for(const o of $('lv').options)o.disabled=!!o.value&&!every&&!BANDS[o.value].includes(slug(cur.en));$('lv').value=lv}
+async function level(b){const n=++asked;let d=TOP;if(b)try{d=got[b]??=az(await J(`levels/${b}.json`))}catch{if(n===asked){note='That level did not load. Try again in a moment.';draw()}return}
+ if(n!==asked)return;note='';lv=b;D=d;const c=D.find(x=>x.en===cur.en);if(c){cur=c;open.clear();load(c)}if(FREE(tab))go(slug(cur.en),every?'all':'players');else draw()}
+let last;
+function route(){if(!D.length||last===location.hash)return;last=location.hash;asked++;note='';const[h,t]=location.hash.slice(1).split('/');tab=h==='all'||t==='all'?'all':FREE(h)?h:TABS.includes(t)?t:'players';if(!FREE(tab))every=tab==='all';
+ const by=x=>slug(x.en)===h;if(lv&&!D.some(by)&&TOP.some(by)){note=`We found too few ${TOP.find(by).en} players at ${LV[lv]}, so this shows the top players.`;lv='';D=TOP}
+ const c=D.find(by)||cur||D.find(x=>x.en==='Sia Astelle')||D[0];if(c!==cur){cur=c;open.clear();io('');load(c)}draw()}
+const go=(c,t)=>{location.hash=t==='all'||FREE(t)?t:c+'/'+t;route()};
+addEventListener('hashchange',route);
+document.querySelectorAll('[data-go]').forEach(a=>{a.href='#';a.onclick=e=>{e.preventDefault();go(slug(cur.en),a.dataset.go);scrollTo(0,0)}});
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t)go(slug(cur.en),every&&t==='popular'?'all':t)};
+$('sel').onchange=e=>{const v=e.target.value;go(v,v==='all'?v:tab==='all'?'popular':FREE(tab)?'players':tab)};
+$('lv').onchange=e=>level(e.target.value);
+$('rlt').onchange=()=>releases();$('set').onclick=e=>{if(e.target.dataset.s){set=e.target.dataset.s;draw()}};$('slot').onchange=draw;$('who').onchange=player;
+$('tiles').onclick=e=>{const b=e.target.closest('[data-p]');if(b){piece=b.dataset.p;item()}};
+const mode=()=>{const dark=document.documentElement.dataset.theme!=='light',t=`Switch to ${dark?'light':'dark'} mode`,b=$('mode');b.title=t;b.setAttribute('aria-label',t);
+ b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${dark?'<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M19.4 4.6l-1.7 1.7M6.3 17.7l-1.7 1.7"/>':'<path d="M20.5 14A8.8 8.8 0 0 1 10 3.5a8.8 8.8 0 1 0 10.5 10.5z"/>'}</svg>`};
+$('mode').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('maplem-theme',t)}catch{}mode()};mode();
+// Any field on Compare mine: write it, then refresh only what depends on it, so typing keeps its place.
+$('p-mine').addEventListener('input',e=>{const t=e.target,{f,c}=t.dataset;if(c){const[s,k,q]=c.split('|'),w=want(target(s)[q]),a=my().gear[s]??={};a[k]=t.value===''?[]:fill(a[k],w,+t.value);if(open.has(s))t.closest('[data-g]').lastElementChild.innerHTML=exact(s)}
+ else if(f){const k=f.split('|');let o=my();k.slice(0,-1).forEach((x,i)=>o=o[x]??=/^\d$/.test(k[i+1])?[]:{});o[k.at(-1)]=t.value;
+  if(k[3]!==undefined&&k[0]==='gear'&&/^(potl|bonl)$/.test(k[2])){const w=want(target(k[1])?.[k[2]==='potl'?'pot':'bonus']),a=my().gear[k[1]][k[2]],x=$(`m-${k[1]}-${k[2]==='potl'?'pot':'bonus'}`);for(let i=0;i<3;i++)a[i]=[a[i]?.[0]||'',a[i]?.[1]||''];if(w&&x)x.value=has(a)?hits(a,w):''}
+  if(k[0]==='stats'){const p=t.nextElementSibling;p.textContent=pct(t.value,p.dataset.m)}}
+ else return;if(!save())io('This browser is blocking storage. Export a file to keep this.');next()});
+$('p-mine').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{x,i}=b.dataset,act=b.dataset.do;
+ if(x){const p=b.closest('[data-g]').lastElementChild,on=!open.has(x);on?open.add(x):open.delete(x);p.hidden=!on;p.innerHTML=on?exact(x):'';b.setAttribute('aria-expanded',on);b.textContent=on?'−':'+';return}
+ const s=saves[i];if(!s)return;
+ if(act==='exp')return out(s.data,TOP.find(c=>slug(c.en)===s.cls)||cur,s.name);
+ if(act==='del'){if(b.dataset.ok){saves.splice(i,1);put('maplem-saves',saves);list();io(`Deleted "${s.name}".`)}else{b.dataset.ok=1;b.textContent='Delete it?'}return}
+ const d=copy(s.data),n=s.name;if(s.cls!==slug(cur.en))go(s.cls,'mine');keep();mine[s.cls]=d;save();open.clear();own();io(`Loaded "${n}".`)});
+$('svf').onsubmit=e=>{e.preventDefault();const n=$('svn').value.trim()||cur.en;const ok=store(n);$('svn').value='';io(ok?`Saved "${n}".`:'This browser is blocking storage. Export a file instead.')};
+$('exp').onclick=()=>out(my(),cur);
+$('cpy').onclick=async()=>{if(empty(my()))return io('There is nothing to copy yet.');const t=JSON.stringify(api(my(),cur),null,1);try{await navigator.clipboard.writeText(t);io('Copied. Paste it into a text file or a message.')}catch{$('pst').open=true;$('txt').value=t;$('txt').select();io('Copying was blocked. The text is selected below, so copy it from there.')}};
+$('imp').onclick=()=>$('fil').click();$('fil').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>2e6)return io('That is too large to be a gear file.');take(await f.text())};
+$('ptx').onclick=()=>{const t=$('txt').value.trim();if(t)take(t);else io('Paste the text first.')};
+$('stat').oninput=e=>{const{n,m}=e.target.dataset;S()[n]=e.target.value;e.target.nextElementSibling.textContent=pct(e.target.value,m);save()};
+$('clear').onclick=()=>{if(empty(my()))return io('There is nothing to clear.');keep();mine[slug(cur.en)]=blank();save();open.clear();own();io(`Cleared. Load "${KEEP}" to undo.`)};
+// The page works without release dates or levels: a failed load only hides the * marks or the level picker.
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([J('classes.json'),J('releases.json').catch(()=>null),J('levels.json').catch(()=>null)]).then(([d,l,b])=>{RL=l;D=TOP=az(d);BANDS=b;
+ const have=Object.keys(LV).reverse().filter(k=>b?.[k]?.length);$('lv').hidden=!have.length;$('lv').innerHTML='<option value="">Top players</option>'+have.map(k=>`<option value="${k}">${LV[k]}</option>`).join('');
+ $('top').hidden=false;$('sel').innerHTML='<option value="all">All classes</option>'+D.map(c=>`<option value="${slug(c.en)}">${esc(c.en)}${waits(c.en)?' *':''}</option>`).join('');$('slot').innerHTML=[...new Set(D.flatMap(c=>Object.keys(c.boss)))].map(s=>`<option value="${s}">${cap(s)}</option>`).join('');$('date').textContent=' on '+D[0].date;migrate();route()}).catch(()=>{$('msg').textContent='The class data did not load. Reload the page to try again.'});
+}
+</script></body></html>
